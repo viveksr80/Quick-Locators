@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Wells Fargo Quick Locators</title>
+    <style>
+        /* Wells Fargo inspired CSS Variables */
+        :root {
+            --wf-primary-color: #003366;
+            /* Dark Blue */
+            --wf-secondary-color: #FFCC00;
+            /* Gold */
+            --wf-text-color: #333333;
+            --wf-light-text-color: #ffffff;
+            --wf-background-color: #f5f5f5;
+            --wf-border-color: #cccccc;
+            --wf-success-color: #28a745;
+            --wf-error-color: #dc3545;
+            --wf-info-color: #17a2b8;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: var(--wf-background-color);
+            color: var(--wf-text-color);
+            font-size: 14px;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background-color: var(--wf-primary-color);
+            color: var(--wf-light-text-color);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            margin-bottom: 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header img {
+            height: 25px;
+            /* Adjust as needed */
+            margin-right: 10px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.2em;
+            font-weight: normal;
+        }
+
+        .container {
+            /* The main content container */
+            padding: 0 15px 15px 15px;
+            max-height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+
+        .instructions {
+            background-color: #e9ecef;
+            /* Light grey background */
+            border-left: 4px solid var(--wf-info-color);
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            color: #495057;
+            font-size: 0.9em;
+        }
+
+        .status-message {
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        .status-message.visible {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--wf-primary-color);
+        }
+
+        #element-selector-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--wf-primary-color);
+            color: var(--wf-light-text-color);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background-color 0.2s;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        #element-selector-btn:hover {
+            background-color: #004488;
+            /* Slightly darker blue */
+        }
+
+        #element-selector-btn.active {
+            background-color: var(--wf-success-color);
+        }
+
+        #element-selector-btn.active:hover:not(:disabled) {
+            background-color: #218838;
+            /* Slightly darker green */
+        }
+
+        #element-selector-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .locator-label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--wf-primary-color);
+            width: 100%;
+            /* Take full width */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .locator-code {
+            font-family: 'Monaco', 'Courier New', monospace;
+            background-color: #f8f8f8;
+            border: 1px solid #e0e0e0;
+            border-radius: 3px;
+            padding: 8px;
+            word-break: break-all;
+            color: #333;
+            margin-right: 10px;
+            width: calc(100% - 100px);
+            /* Adjust for copy button */
+        }
+
+        .locator-count {
+            font-size: 0.8em;
+            color: #6c757d;
+            background-color: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-left: 5px;
+        }
+
+        .copy-btn {
+            padding: 6px 12px;
+            font-size: 0.85em;
+            background-color: var(--wf-primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            position: absolute;
+            /* Position absolutely within locator-info */
+            right: 0;
+            bottom: 10px;
+            /* Align with bottom of locator-code */
+        }
+
+        .copy-btn:hover {
+            background-color: #004488;
+            transform: translateY(-1px);
+        }
+
+        .copy-btn.copied {
+            background-color: var(--wf-success-color);
+        }
+
+        .copy-btn.copied:hover {
+            background-color: #218838;
+        }
+
+        .element-info {
+            background-color: #ffffff;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            margin-bottom: 15px;
+        }
+
+        .element-info-item {
+            margin-bottom: 5px;
+        }
+
+        .element-info-label {
+            font-weight: bold;
+            margin-right: 5px;
+            color: var(--wf-primary-color);
+        }
+
+        .locators-container {
+            background-color: #ffffff;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .locator-info {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            position: relative;
+            font-size: 0.95em;
+        }
+
+        .locator-info:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .status-message {
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        .status-message.visible {
+            display: block;
+        }
+
+        .status-message.info {
+            background-color: var(--wf-info-color);
+            color: var(--wf-light-text-color);
+        }
+
+        .status-message.success {
+            background-color: var(--wf-success-color);
+            color: var(--wf-light-text-color);
+        }
+
+        .status-message.error {
+            background-color: var(--wf-error-color);
+            color: var(--wf-light-text-color);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <img src="logo.png" alt="Wells Fargo Logo" />
+        <h1>Wells Fargo Quick Locators</h1>
+    </div>
+
+    <div class="container">
+        <div class="instructions">
+            Instructions: Click the button below to activate element selection mode. Then, move your cursor over the
+            page and click on an element to view its locators.
+        </div>
+
+        <div id="status-message" class="status-message"></div>
+
+        <button id="element-selector-btn">Click to Select Element on Page</button>
+
+        <div id="element-info" class="element-info" style="display: none;"></div>
+        <div id="locators-container"></div>
+    </div>
+
+    <script src="panel.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+# WellsFargo - Quick Locators Extension – Project Brief
+
+## Overview
+The goal is to design and build a **Quick Locators Extension** — a Chrome DevTools extension that enables users to easily select and copy Playwright locators directly from any inspected page element.
+
+This extension will integrate seamlessly into the Chrome DevTools panel, appearing alongside the standard "Elements" inspector. When a user inspects an element, the extension will provide a clean interface to view, copy, and refine Playwright locators.
+
+---
+
+## Requirements
+- Perform **comprehensive research** into:
+  - Chrome DevTools extension APIs
+  - Playwright locator strategies
+  - Best practices for developer tooling
+- Ensure the extension is lightweight, intuitive, and developer-friendly.
+- Provide clear documentation for installation, usage, and contribution.
+- Maintain a strict rule: **zero references to any competitor extensions, their authors, or related branding** in code, copy, URLs, comments, or commits.
+- Focus entirely on building a **standalone, original tool** that embodies simplicity and speed.
+
+---
+
+## Deliverables
+- A working Chrome DevTools extension prototype.
+- Documentation covering:
+  - Architecture
+  - APIs used
+  - Developer onboarding
+- A roadmap for future enhancements, such as:
+  - Locator customization
+  - Multiple framework support
+
+---
+
+## Goal
+Create a polished, professional, and independent developer tool that empowers engineers to quickly extract Playwright locators without distractions or external dependencies.

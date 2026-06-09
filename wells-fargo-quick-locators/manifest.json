@@ -1,0 +1,29 @@
+{
+    "manifest_version": 3,
+    "name": "WellsFargo - Quick Locators",
+    "version": "1.0",
+    "description": "Generate Playwright locators:",
+    "icons": {
+        "16": "logo.png",
+        "48": "logo.png",
+        "128": "logo.png"
+    },
+    "devtools_page": "devtools.html",
+    "permissions": [
+        "scripting",
+        "tabs"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["content-script.js"],
+            "run_at": "document_start"
+        }
+    ],
+    "background": {
+        "service_worker": "background.js"
+    }
+}

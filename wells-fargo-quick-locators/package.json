@@ -1,0 +1,42 @@
+{
+  "name": "wells-fargo-quick-locators",
+  "version": "1.0.0",
+  "description": "Chrome DevTools extension to generate Playwright locators",
+  "main": "panel.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "echo \"Linting configuration can be added here\"",
+    "build": "echo \"Build process can be configured here\""
+  },
+  "keywords": [
+    "chrome",
+    "devtools",
+    "extension",
+    "playwright",
+    "locator",
+    "testing",
+    "automation",
+    "qa"
+  ],
+  "author": "WellsFargo Development Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourorg/wells-fargo-quick-locators"
+  },
+  "bugs": {
+    "url": "https://github.com/yourorg/wells-fargo-quick-locators/issues"
+  },
+  "homepage": "https://github.com/yourorg/wells-fargo-quick-locators#readme",
+  "devDependencies": {
+    "comment": "Add ESLint, Prettier, Jest, etc. as needed for future development"
+  },
+  "engines": {
+    "chrome": ">=18.0.0"
+  },
+  "manifest_version": 3,
+  "comments": {
+    "note": "This is a template package.json for future npm integration",
+    "future": "Add build tools, testing frameworks, and linting as the project grows"
+  }
+}
