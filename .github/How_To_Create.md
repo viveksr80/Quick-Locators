@@ -1,4 +1,4 @@
-## Prompt - 1:
+## Prompt - 1 :
 "Your task is to build a superclone of a popular locator extension — a simple Chrome extension which will allow anyone to select the Playwright locators from the page. This will be added as a Chrome DevTools, where in the inspect element they can see this will be added. We will call this a Quick Locators Extension. Perform heavy research about it. Hard rule: zero references to Competitor A (the original extension we are replacing) or its author in any code, copy, URL, comment, or commit." 
 
 -improvise this prompit: given the instructions in microsoft copilit. got below output 
